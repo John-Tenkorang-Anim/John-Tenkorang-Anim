@@ -46,7 +46,7 @@ Records every database change with its actor (a person, an application, or an AI
 *Accessible versions of your documents, for blind and low-vision readers.*
 
 <p align="center">
-  <a href="https://accesslayer-one.vercel.app/"><img src="assets/accesslayer.png" alt="AccessLayer home page" width="600"></a><br>
+  <a href="https://accesslayer-one.vercel.app/"><img src="https://github.com/John-Tenkorang-Anim/accesslayer/blob/main/assets/accesslayer.png" alt="AccessLayer home page" width="600"></a><br>
   <sub><a href="https://accesslayer-one.vercel.app/">Visit the live application</a></sub>
 </p>
 
