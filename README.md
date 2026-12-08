@@ -1,62 +1,95 @@
-<h1 align="center">John Tenkorang Anim</h1>
+<div align="center">
 
-<p align="center">
-  <b>AI/ML engineering — training pipelines, agent systems, and the infrastructure that serves them</b><br>
-  Information Science @ Cornell · SWE Intern @ Microsoft CoreAI
-</p>
+# John Tenkorang Anim
 
-<p align="center">
-  <a href="https://linkedin.com/in/john-anim"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
-  <a href="mailto:ja857@cornell.edu"><img src="https://img.shields.io/badge/Email-24292F?style=flat-square&logo=gmail&logoColor=white" alt="Email"></a>
-  <a href="https://github.com/John-Tenkorang-Anim"><img src="https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white" alt="GitHub"></a>
-</p>
+*Building reliable infrastructure for AI systems: agent runtimes, data systems, and the services that run them.*
 
----
+Information Science at Cornell University&ensp;·&ensp;Previously Software Engineering Intern at Microsoft CoreAI
+
+[Portfolio](https://john-anim-porfolio.vercel.app/)&ensp;·&ensp;[LinkedIn](https://linkedin.com/in/john-anim)&ensp;·&ensp;[Email](mailto:ja857@cornell.edu)
+
+</div>
+
+<br>
 
 ## About
 
-I build machine learning systems end to end — data pipelines, model training, retrieval, agent loops — and the serving infrastructure underneath them. My interest sits where the two meet: a model is only as good as the system that runs it, and when that system is slow or wrong I want to know exactly which stage is responsible. I learn by implementing things from scratch first, then reaching for the production library.
+I build the systems that make AI dependable in production: how agents are recorded, evaluated, constrained, and recovered when they go wrong, and the data infrastructure underneath them. When a system is slow or incorrect, I want to know exactly which stage is responsible, and I want tests that prove the fix.
 
-- **Prev** — SWE intern at Microsoft CoreAI, working on evaluation and regression tooling for LLM agent systems.
-- **Building** — three systems that give sequence models and reinforcement learning real jobs rather than decorative ones. Each one has to beat a simple baseline or the result gets published anyway.
-- **Interested in** — inference efficiency (KV caching, batching, quantization), retrieval and agent architectures, evaluation of nondeterministic systems, and making this class of infrastructure practical in African institutional contexts.
+At Microsoft CoreAI, I designed and shipped a platform that replays AI agents on captured production traces to catch silent regressions before rollout. My focus is agent control planes and durable runtimes, evaluation of nondeterministic systems, and database internals, with a long-term aim of making this class of infrastructure practical for institutions across Africa.
 
-## Tech
+<br>
+
+## Selected Work
+
+### [Agent Backtrack](https://github.com/John-Tenkorang-Anim/agent-backtrack)
+
+*Ctrl+Z for your Postgres database and the AI agents writing to it.*
+
+<p align="center">
+  <a href="https://www.youtube.com/watch?v=GMC0ZOi9Cgs"><img src="https://img.youtube.com/vi/GMC0ZOi9Cgs/maxresdefault.jpg" alt="Agent Backtrack demo video" width="600"></a><br>
+  <sub><a href="https://www.youtube.com/watch?v=GMC0ZOi9Cgs">Watch the demo</a></sub>
+</p>
+
+Records every database change with its actor (a person, an application, or an AI agent session), explains in plain English how any row reached its current state, and selectively undoes a single transaction or an entire agent session. Every undo is previewed, checked for conflicts with later edits, and applied atomically, while guardrails stop agents from running destructive commands in the first place.
+
+- Per-row conflict detection, foreign-key-safe atomic apply, and undoable undos
+- Four correctness properties verified with property-based tests, 200 cases each
+- Natural-language questions answered with validated, read-only SQL
+
+<sub>Python&ensp;·&ensp;PostgreSQL&ensp;·&ensp;FastAPI&ensp;·&ensp;React&ensp;·&ensp;TypeScript&ensp;·&ensp;Docker&ensp;—&ensp;Open source, MIT</sub>
+
+<br>
+
+### [AccessLayer](https://github.com/John-Tenkorang-Anim/AccessLayer)
+
+*Accessible versions of your documents, for blind and low-vision readers.*
+
+<p align="center">
+  <a href="https://accesslayer-one.vercel.app/"><img src="assets/accesslayer.png" alt="AccessLayer home page" width="600"></a><br>
+  <sub><a href="https://accesslayer-one.vercel.app/">Visit the live application</a></sub>
+</p>
+
+Turns papers, books, homework sheets, and résumés into structured text a screen reader can navigate: headings in order, real tables, equations as MathML, editable and runnable code, and figures with their captions and the words printed inside them. Supports PDF, EPUB, MOBI, FB2, XPS, and plain text, and sends nothing to an AI service unless the reader turns that on.
+
+- Layout pipeline with recursive XY-cut column ordering, equation reconstruction from symbol positions, and OCR for text inside charts
+- FastAPI service with a durable, retrying job queue and per-user accounts
+- Reader built to WCAG 2.2 AA, with automated accessibility checks and keyboard-only, no-JavaScript reading
+
+<sub>Python&ensp;·&ensp;FastAPI&ensp;·&ensp;Next.js&ensp;·&ensp;TypeScript&ensp;·&ensp;Docker&ensp;—&ensp;Open source</sub>
+
+<br>
+
+### [PharmaBoard](https://github.com/John-Tenkorang-Anim/pharmaboard)
+
+*A trusted communications platform for Ghana's pharmacy profession.*
+
+Used by 500 pharmacy students and professionals across 14 Ghanaian institutions. A published notice's audience is frozen in a single transaction and never silently edited, the guarantee the modular Go backend exists to protect. Includes verified identity, a two-person approval workflow, and RxForum, a set of professional discussion communities.
+
+<sub>Go&ensp;·&ensp;PostgreSQL&ensp;·&ensp;React&ensp;·&ensp;TypeScript&ensp;—&ensp;<a href="https://pharmaboard-web.vercel.app">Live application</a></sub>
+
+<br>
+
+## Other Projects
 
 | | |
 |---|---|
-| **Languages** | ![Rust](https://img.shields.io/badge/Rust-000000?style=flat-square&logo=rust&logoColor=white) ![Go](https://img.shields.io/badge/Go-00ADD8?style=flat-square&logo=go&logoColor=white) ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) ![Java](https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white) ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white) |
-| **Systems** | ![gRPC](https://img.shields.io/badge/gRPC-244C5A?style=flat-square&logo=grpc&logoColor=white) ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white) ![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?style=flat-square&logo=kubernetes&logoColor=white) ![Linux](https://img.shields.io/badge/Linux-FCC624?style=flat-square&logo=linux&logoColor=black) · Raft & quorum consensus |
-| **Data & ML** | ![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white) ![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white) ![Postgres](https://img.shields.io/badge/Postgres-4169E1?style=flat-square&logo=postgresql&logoColor=white) ![Redis](https://img.shields.io/badge/Redis-DC382D?style=flat-square&logo=redis&logoColor=white) |
+| [**MedLens AI**](https://github.com/John-Tenkorang-Anim/medlens-ai) | Pneumonia classifier with Grad-CAM overlays showing the region of each X-ray behind the prediction |
+| [**GalamseyWatch**](https://github.com/John-Tenkorang-Anim/GalamseyWatch) | Change detection over Sentinel-2 satellite imagery to flag illegal mining sites in Ghana |
+| [**Pulse**](https://github.com/John-Tenkorang-Anim/Pulse) | Distributed health-check daemon where checker nodes vote on liveness through quorum consensus |
+| [**CodeDoc Analyst Pro**](https://github.com/John-Tenkorang-Anim/codedoc-analyst-pro) | Code analysis service for documentation, refactoring suggestions, and test scaffolding |
 
-## In progress
-SceneSeek is an AI-powered video search engine that enables users to find specific scenes and moments in videos using natural language. Instead of relying on titles, hashtags, or manually assigned metadata, SceneSeek combines computer vision, speech recognition, and semantic search to understand video content and retrieve relevant moments based on a user's description.
+<br>
 
-The project explores multimodal AI, vector search, and scalable backend systems to build an intelligent, efficient, and intuitive video discovery experience.
+## Toolkit
 
-## Shipped
-### [PharmaBoard](https://github.com/John-Tenkorang-Anim/pharmaboard)
-![Go](https://img.shields.io/badge/Go-00ADD8?style=flat-square&logo=go&logoColor=white) ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white) ![Postgres](https://img.shields.io/badge/Postgres-4169E1?style=flat-square&logo=postgresql&logoColor=white)
+**Languages**&emsp;Python, Go, Java, C++, Rust, TypeScript, SQL<br>
+**Infrastructure**&emsp;PostgreSQL, FastAPI, Node.js, Docker, Kubernetes, Linux, gRPC, OpenTelemetry<br>
+**Cloud, Data & ML**&emsp;Azure, GCP, AWS, Spark, PyTorch, XGBoost, scikit-learn<br>
+**Frontend**&emsp;React, Next.js, Tailwind CSS
 
-Trusted communications platform for Ghana's pharmacy profession. A published notice's audience is frozen in a single transaction and never silently edited — the one guarantee the whole modular Go backend exists to protect. Verified identity, a two-person approval workflow, and an RxForum with Reddit-style communities. Deployed on Render + Vercel.
+<br>
 
-
-### [Pulse](https://github.com/John-Tenkorang-Anim/Pulse)
-![Java](https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white)
-
-Distributed TCP health-check daemon. Checker nodes vote on liveness through quorum consensus, so a single bad vantage point can't declare a false outage. Anomaly detection runs on a backpropagation network written from scratch — no ML dependencies. Deployed on Render.
-
-### [GalamseyWatch](https://github.com/John-Tenkorang-Anim/GalamseyWatch)
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
-
-Change detection over Sentinel-2 satellite imagery to flag illegal mining sites in Ghana, turning a manual monitoring problem into a repeatable pipeline.
-
-### [MedLens AI](https://github.com/John-Tenkorang-Anim/medlens-ai)
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) ![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white)
-
-ResNet-18 pneumonia classifier with Grad-CAM overlays, so every prediction ships with the region of the X-ray that drove it. Deployed on Hugging Face.
-
-### [CodeDoc Analyst Pro](https://github.com/John-Tenkorang-Anim/codedoc-analyst-pro)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white) ![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
-
-Code analysis service over GPT-4: documentation generation, refactor suggestions, test scaffolding, and complexity analysis behind one API.
+<div align="center">
+<sub>Open to Software Engineering and Machine Learning Engineering internships&ensp;·&ensp;<a href="mailto:ja857@cornell.edu">ja857@cornell.edu</a></sub>
+</div>
